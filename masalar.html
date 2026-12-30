@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Masa QR kartları</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 Rubik,system-ui,sans-serif;background:#fff8ea;color:#2a1510}
+form{padding:20px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:800px;margin:auto}h1{flex-basis:100%;margin:0;font-size:32px}label{display:grid;gap:4px;font-weight:600}input{font:inherit;height:48px;width:110px;border:2px solid #2a1510;border-radius:12px;padding:0 12px;background:#fff}button{font:inherit;font-weight:600;height:48px;border:0;border-radius:12px;padding:0 20px;background:#d3203a;color:#fff}
+#k{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:0 16px 32px;max-width:1000px;margin:auto}
+.c{background:#f2a93b;border-radius:18px;padding:22px;text-align:center;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;display:grid;gap:10px;align-content:center;justify-items:center}
+.c h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}.c svg{width:200px;height:200px;background:#fff;border-radius:14px;padding:6px}.c p{margin:0;max-width:26ch}.c b{background:#2a1510;color:#fff8ea;border-radius:10px;padding:4px 16px;font-size:20px}
+@page{size:A4;margin:8mm}@media print{body{background:#fff}form{display:none}#k{grid-template-columns:1fr 1fr;gap:4mm;padding:0;max-width:none}.c{height:136mm;border-radius:5mm}.c svg{width:62mm;height:62mm}}</style></head><body>
+<form><h1>Masa QR kartları</h1><label>Kaç masa var?<input id="n" type="number" min="1" max="99"></label><button type="button" id="y">Yazdır</button></form><div id="k"></div>
+<script src="js/ayar.js"></script><script src="lib/qrcode.js"></script><script>
+const n=document.getElementById('n'),k=document.getElementById('k');n.value=KAFE.masa;
+function ciz(){const kok=new URL('./',location.href).href;k.innerHTML=[...Array(Math.max(0,Math.min(99,+n.value||0)))].map((_,i)=>{const q=qrcode(0,'M');q.addData(kok+'?masa='+(i+1));q.make();return`<div class="c"><h2>Oyna, birinci ol,<br>%${KAFE.indirim} indirim kazan</h2>${q.createSvgTag({scalable:true,margin:2})}<p>Masadaki herkes okutsun, adını yazsın. 2 ile 6 kişi, kendi telefonundan.</p><b>Masa ${i+1}</b></div>`}).join('')}
+n.oninput=ciz;document.getElementById('y').onclick=()=>print();ciz();</script></body></html>

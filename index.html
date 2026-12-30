@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kafe masa oyunları</title>
+<meta name="claude:search" content="Kafede aynı masadaki 2 ile 6 kişinin kendi telefonlarından aynı anda oynadığı 54 kısa oyun: refleks, hafıza, kelime, mantık ve masa üstü düelloları, ayrıca araba yarışı, basket, kafa topu ve denge tahtası. İsim yazıp oturulur, rastgele 5 oyunluk seri oynanır, en çok birinci olana yüzde 10 indirim kuponu çıkar. Işıklı ve gölgeli 3B sahneler, renkli oyuncak gibi cisimler. Multiplayer party games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css"></head><body>
+<main id="giris" class="sayfa">
+ <div><h1 id="ad"></h1><p class="lead"><span class="say"></span> oyundan rastgele 5'i gelir, herkes kendi telefonundan oynar. En çok birinci olan</p><p class="dev">%<span class="ind"></span> indirim alır</p></div>
+ <canvas class="masa" width="800" height="540" role="img" aria-label="Kafe masası ve oyuncuların fincanları"></canvas>
+ <form id="form"><label for="isim">Adın</label><input id="isim" maxlength="12" autocomplete="nickname" enterkeyhint="go" placeholder="Skor tablosunda görünür">
+  <div id="msec"><label for="mno">Masa numarası</label><input id="mno" type="number" inputmode="numeric" min="1" max="99"></div>
+  <p id="hata" role="alert"></p><button class="btn red" id="otur">Masaya otur</button><button class="btn pale" type="button" id="dene">Tek başına dene</button></form>
+ <button class="btn red" id="kpn" hidden>Kuponumu göster</button>
+</main>
+<main id="lobi" class="sayfa" hidden>
+ <div><h1 id="mad"></h1><p class="lead" id="durum" aria-live="polite"></p></div>
+ <canvas class="masa" width="800" height="540" role="img" aria-label="Masada oturanlar"></canvas>
+ <div id="seri" role="radiogroup" aria-label="Oyun seç"></div>
+ <p id="inot"></p>
+ <button class="btn red" id="basla">Rastgele oyun başlat</button>
+ <div class="ikili"><button class="btn pale" id="kalk">Masadan kalk</button><button class="btn pale" id="ses"></button></div>
+</main>
+<div id="oyun" hidden><div id="serit"></div><div id="sahne"><canvas id="cv"></canvas><div id="bekle" hidden><p>Skorun</p><b id="bskor"></b><span>Diğerleri bekleniyor</span></div></div><div id="tanit"><div><p id="tno"></p><h2 id="tad"></h2><p id="tna"></p><b id="tsay"></b></div></div></div>
+<main id="sonuc" class="sayfa" hidden><div id="sbas"><div id="sroz"></div><p id="sust"></p><h1 id="sadi"></h1></div><ol id="sira"></ol><p id="snot"></p><button class="btn red" id="ilk"></button><button class="btn red" id="kal"></button><button class="btn" id="lob">Masaya dön, yeni kişi ekle</button><button class="btn pale" id="cik">Masadan kalk</button></main>
+<div id="kupon" hidden><div class="kutu"><p id="kust"></p><div id="yuzde"></div><p id="kbil"></p><div id="kod"></div><div id="saat"></div><p id="kyar">Ekran fotoğrafını al, kasada göster. Yalnız bugün ve tek hesapta geçerli.</p><button class="btn" id="kfot">Fotoğraf olarak kaydet</button><button class="btn pale" id="kkap">Kapat</button></div></div>
+<script src="js/ayar.js"></script><script src="lib/mqtt.min.js"></script><script src="js/ag.js"></script><script src="lib/three.min.js"></script><script src="js/sorular.js"></script><script src="js/cizim.js"></script><script src="js/uc.js"></script><script src="js/veri.js"></script><script src="js/oyunlar.js"></script><script src="js/oyunlar2.js"></script><script src="js/veri2.js"></script><script src="js/oyunlar3.js"></script><script src="js/ana.js"></script>
+</body></html>

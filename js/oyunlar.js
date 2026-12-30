@@ -5,8 +5,8 @@ const W=390,H=640;
 const modH=c=>{c.mod('cember',0,0,{z:88,k:'#ff3b2f'})};
 const O={
 araba:{kam:'yol',ad:'Araba yarışı',dur:75,ozet:'Trafikten sıyrıl, kahveyi kap, bitişe ilk var.',nasil:'Ekranın soluna veya sağına dokunup şerit değiştir. Kahve hız verir, çarpınca yavaşlarsın.',
- fmt:s=>s>5e5?((1e6-s)/1000).toFixed(1).replace('.',',')+' sn':'%'+Math.floor(s/O.araba.LEN*100),LEN:21000,
- bot:(t,k)=>{const v=t*(330+70*k);return v>=21000?[1e6-Math.round(21000/(330+70*k)*1000),1]:[Math.floor(v),0]},
+ fmt:s=>s>5e5?((1e6-s)/1000).toFixed(1).replace('.',',')+' sn':'%'+Math.floor(s/O.araba.LEN*100),LEN:14000,
+ bot:(t,k)=>{const v=t*(330+70*k);return v>=14000?[1e6-Math.round(14000/(330+70*k)*1000),1]:[Math.floor(v),0]},
  make(x){const LX=[90,195,300],Y=490,LEN=this.LEN,ob=[];let lane=1,px=195,d=0,v=200,bo=0,sh=0,t=0,fin=false;const gh={};
   for(let y=1100;y<LEN-500;y+=300+x.rng()*150){const f=Math.floor(x.rng()*3),two=x.rng()<.55;for(let l=0;l<3;l++)if(l!==f&&(two||l===(f+1)%3))ob.push({y,l,c:['#8d99a3','#f2a93b','#5b7f95','#c9c2b8'][Math.floor(x.rng()*4)]});if(x.rng()<.4)ob.push({y:y+20,l:f,k:1})}
   return{down(_,X){if(fin)return;lane=clamp(lane+(X<W/2?-1:1),0,2);S.tap()},

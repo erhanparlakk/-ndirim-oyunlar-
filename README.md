@@ -1,6 +1,6 @@
 # Kafe masa oyunları
 
-Aynı masadaki 2-6 kişi QR kodu okutur, adını yazar, kendi telefonundan oynar. 54 oyundan biri (listedeki 50 oyun, araba yarışı, basket, kafa topu, denge tahtası) rastgele gelir: önce deneme turu, sonra asıl tur. O günün ilk oynayışı zorunlu 5 oyunluk seridir, oyunlar kendiliğinden ilerler. En çok birinci olan indirim kuponunu alır; eşitlikte eşit kalanlar son bir oyun oynar. Sonraki oyunlar indirimsizdir.
+Aynı masadaki 2-6 kişi QR kodu okutur, adını yazar, kendi telefonundan oynar. 54 oyundan biri (listedeki 50 oyun, araba yarışı, basket, kafa topu, denge tahtası) rastgele gelir: önce deneme turu, sonra asıl tur. O günün ilk oynayışı zorunlu 3, 4 ya da 5 oyunluk seridir (sayıyı oyunu başlatan seçer), oyunlar kendiliğinden ilerler. En çok birinci olan indirim kuponunu alır; eşitlikte eşit kalanlar son bir oyun oynar. Sonraki oyunlar indirimsizdir. QR okutunca 15 dakikalık oturum açılır; süre dolunca (süren seri bitince) telefon çıkarılır.
 
 - `js/ayar.js`: kafe adı, indirim oranı, masa sayısı, sunucular
 - `masalar.html`: masa QR kartlarını hazırlar ve yazdırır

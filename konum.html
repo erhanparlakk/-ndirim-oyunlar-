@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kafenin konumu</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="stil.css?v=3"></head><body>
+<main class="sayfa"><h1>Kafenin konumu</h1><p id="d" role="status">Kafenin içindeyken düğmeye bas ve konum izni ver. Konum bu sayfadan hiçbir yere gönderilmez.</p>
+<button class="btn red" id="al">Konumumu bul</button><input id="s" readonly hidden aria-label="Konum"><button class="btn" id="ko" hidden>Kopyala</button></main>
+<script>
+const $=i=>document.getElementById(i);let iyi=null,w=0;
+$('al').onclick=()=>{if(!navigator.geolocation){$('d').textContent='Bu tarayıcı konum veremiyor. Safari ile aç.';return}iyi=null;navigator.geolocation.clearWatch(w);$('al').disabled=true;$('d').textContent='Konum aranıyor, 10 saniye kadar bekle…';
+ const bit=()=>{navigator.geolocation.clearWatch(w);clearTimeout(t);$('al').disabled=false;$('al').textContent='Yeniden bul';if(!iyi){$('d').textContent='Konum bulunamadı. Pencereye yakın bir yerde yeniden dene.';return}
+  $('s').hidden=$('ko').hidden=false;$('s').value=iyi.latitude.toFixed(5)+', '+iyi.longitude.toFixed(5);$('ko').textContent='Kopyala';const m=Math.round(iyi.accuracy);$('d').textContent=m>60?`Bulundu ama yanılma payı ${m} metre. Kapıya ya da pencereye yaklaşıp yeniden dene.`:`Bulundu, yanılma payı ${m} metre. Kopyala ve Claude'a yapıştır.`},t=setTimeout(bit,10000);
+ w=navigator.geolocation.watchPosition(p=>{if(!iyi||p.coords.accuracy<iyi.accuracy)iyi=p.coords;if(iyi.accuracy<=10)bit()},e=>{if(e.code===1){bit();$('d').textContent='Konum izni verilmedi. iPhone\'da Ayarlar, Gizlilik ve Güvenlik, Konum Servisleri, Safari Web Siteleri bölümünden izin ver, sonra yeniden dene.'}},{enableHighAccuracy:true,maximumAge:0})};
+$('ko').onclick=async()=>{try{await navigator.clipboard.writeText($('s').value)}catch{$('s').select();document.execCommand('copy')}$('ko').textContent='Kopyalandı'};
+</script></body></html>
